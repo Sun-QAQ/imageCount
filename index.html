@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>图片计数器</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>图片计数器</h1>
+            <div class="upload-section">
+                <input type="file" id="imageInput" accept="image/*" style="display: none;">
+                <button class="upload-btn" onclick="document.getElementById('imageInput').click()">
+                    选择图片
+                </button>
+                <button class="reset-btn" onclick="resetCounter()">重置计数</button>
+            </div>
+        </div>
+        
+        <div class="main-content">
+            <div class="sidebar">
+                <h3>阴影颜色</h3>
+                <div class="color-options">
+                    <div class="color-option active" style="background: #ff6b6b;" onclick="testColorChange('rgba(255, 107, 107, 0.6)')"></div>
+                    <div class="color-option" style="background: #4a90e2;" onclick="testColorChange('rgba(74, 144, 226, 0.6)')"></div>
+                    <div class="color-option" style="background: #2ed573;" onclick="testColorChange('rgba(46, 213, 115, 0.6)')"></div>
+                    <div class="color-option" style="background: #ff9f43;" onclick="testColorChange('rgba(255, 159, 67, 0.6)')"></div>
+                    <div class="color-option" style="background: #9c88ff;" onclick="testColorChange('rgba(156, 136, 255, 0.6)')"></div>
+                    <div class="color-option" style="background: #ff4757;" onclick="testColorChange('rgba(255, 71, 87, 0.6)')"></div>
+                </div>
+                <div class="color-labels">
+                    <p>珊瑚红</p>
+                    <p>天空蓝</p>
+                    <p>薄荷绿</p>
+                    <p>橙黄色</p>
+                    <p>薰衣草</p>
+                    <p>玫瑰红</p>
+                </div>
+            </div>
+            
+            <div class="image-container">
+                <img id="uploadedImage" style="display: none;" alt="上传的图片">
+            </div>
+        </div>
+        
+        <div class="info-panel">
+            <p>左键点击图片添加计数</p>
+            <p>右键点击数字删除</p>
+            <p class="count-display">总数: <span id="totalCount">0</span></p>
+        </div>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,294 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+    background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.container {
+    width: 100%;
+    max-width: 800px;
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: 20px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+    backdrop-filter: blur(10px);
+}
+
+.header {
+    background: linear-gradient(135deg, #8b9cff 0%, #a896e8 100%);
+    padding: 30px;
+    text-align: center;
+    color: white;
+}
+
+h1 {
+    font-size: 2.5em;
+    margin-bottom: 20px;
+    font-weight: 600;
+    letter-spacing: -0.5px;
+}
+
+.upload-section {
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.upload-btn, .reset-btn {
+    background: rgba(255, 255, 255, 0.2);
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    color: white;
+    padding: 12px 24px;
+    border-radius: 25px;
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    backdrop-filter: blur(10px);
+}
+
+.upload-btn:hover, .reset-btn:hover {
+    background: rgba(255, 255, 255, 0.3);
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+}
+
+.reset-btn {
+    background: rgba(255, 255, 255, 0.1);
+    border-color: rgba(255, 255, 255, 0.2);
+}
+
+.reset-btn:hover {
+    background: rgba(255, 255, 255, 0.2);
+}
+
+.main-content {
+    display: flex;
+    gap: 20px;
+    padding: 0 20px;
+}
+
+.sidebar {
+    width: 120px;
+    background: rgba(255, 255, 255, 0.9);
+    border-radius: 15px;
+    padding: 20px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+    height: fit-content;
+}
+
+.sidebar h3 {
+    font-size: 16px;
+    margin-bottom: 15px;
+    text-align: center;
+    color: #333;
+}
+
+.color-options {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+.color-option {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border: 3px solid transparent;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+.color-option:hover {
+    transform: scale(1.1);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+.color-option.active {
+    border-color: #333;
+    transform: scale(1.1);
+}
+
+.color-labels {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+    font-size: 11px;
+    color: #666;
+    text-align: center;
+}
+
+.color-labels p {
+    margin: 0;
+    line-height: 1.2;
+}
+
+.image-container {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 400px;
+    padding: 40px;
+    background: #f8f9fa;
+    flex: 1;
+    border-radius: 15px;
+}
+
+#uploadedImage {
+    max-width: 100%;
+    max-height: 500px;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    cursor: crosshair;
+    display: block;
+}
+
+.counter-badge {
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    background: linear-gradient(135deg, rgba(255, 107, 107, 0.6), rgba(238, 90, 36, 0.6));
+    color: rgba(255, 255, 255, 0.8);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    font-size: 11px;
+    transform: translate(-50%, -50%);
+    animation: popIn 0.3s ease-out;
+    z-index: 10;
+    cursor: pointer;
+    user-select: none;
+}
+
+.counter-badge:hover {
+    transform: translate(-50%, -50%) scale(1.1);
+}
+
+/* 阴影颜色类 */
+.shadow-coral { box-shadow: 0 2px 8px rgba(255, 107, 107, 0.2) !important; }
+.shadow-blue { box-shadow: 0 2px 8px rgba(74, 144, 226, 0.2) !important; }
+.shadow-green { box-shadow: 0 2px 8px rgba(46, 213, 115, 0.2) !important; }
+.shadow-orange { box-shadow: 0 2px 8px rgba(255, 159, 67, 0.2) !important; }
+.shadow-purple { box-shadow: 0 2px 8px rgba(156, 136, 255, 0.2) !important; }
+.shadow-red { box-shadow: 0 2px 8px rgba(255, 71, 87, 0.2) !important; }
+
+@keyframes popIn {
+    0% {
+        transform: translate(-50%, -50%) scale(0);
+        opacity: 0;
+    }
+    50% {
+        transform: translate(-50%, -50%) scale(1.2);
+    }
+    100% {
+        transform: translate(-50%, -50%) scale(1);
+        opacity: 1;
+    }
+}
+
+.info-panel {
+    padding: 30px;
+    background: white;
+    border-top: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.info-panel p {
+    margin: 10px 0;
+    color: #666;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.count-display {
+    font-size: 18px;
+    font-weight: 600;
+    color: #333;
+    margin-top: 15px;
+    padding: 15px;
+    background: linear-gradient(135deg, #8b9cff 0%, #a896e8 100%);
+    border-radius: 10px;
+    color: white;
+    text-align: center;
+}
+
+.count-display span {
+    font-size: 24px;
+    font-weight: 700;
+}
+
+.placeholder {
+    text-align: center;
+    color: #999;
+    font-size: 18px;
+    padding: 60px 20px;
+}
+
+.placeholder::before {
+    content: "📷";
+    display: block;
+    font-size: 60px;
+    margin-bottom: 20px;
+}
+
+@media (max-width: 600px) {
+    .container {
+        margin: 10px;
+        border-radius: 15px;
+    }
+    
+    .header {
+        padding: 20px;
+    }
+    
+    h1 {
+        font-size: 2em;
+    }
+    
+    .main-content {
+        flex-direction: column;
+        padding: 0 10px;
+    }
+    
+    .sidebar {
+        width: 100%;
+        margin-bottom: 20px;
+    }
+    
+    .color-options {
+        grid-template-columns: repeat(6, 1fr);
+    }
+    
+    .color-labels {
+        grid-template-columns: repeat(6, 1fr);
+    }
+    
+    .image-container {
+        padding: 20px;
+        min-height: 300px;
+    }
+    
+    .upload-section {
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    .upload-btn, .reset-btn {
+        width: 200px;
+    }
+}
