@@ -8,35 +8,69 @@
 </head>
 <body>
     <div class="container">
-        <div class="header">
-            <h1>图片计数器</h1>
-            <div class="upload-section">
-                <input type="file" id="imageInput" accept="image/*" style="display: none;">
-                <button class="upload-btn" onclick="document.getElementById('imageInput').click()">
-                    选择图片
-                </button>
-                <button class="reset-btn" onclick="resetCounter()">重置计数</button>
-            </div>
-        </div>
-        
         <div class="main-content">
-            <div class="sidebar">
-                <h3>阴影颜色</h3>
-                <div class="color-options">
-                    <div class="color-option active" style="background: #ff6b6b;" onclick="testColorChange('rgba(255, 107, 107, 0.6)')"></div>
-                    <div class="color-option" style="background: #4a90e2;" onclick="testColorChange('rgba(74, 144, 226, 0.6)')"></div>
-                    <div class="color-option" style="background: #2ed573;" onclick="testColorChange('rgba(46, 213, 115, 0.6)')"></div>
-                    <div class="color-option" style="background: #ff9f43;" onclick="testColorChange('rgba(255, 159, 67, 0.6)')"></div>
-                    <div class="color-option" style="background: #9c88ff;" onclick="testColorChange('rgba(156, 136, 255, 0.6)')"></div>
-                    <div class="color-option" style="background: #ff4757;" onclick="testColorChange('rgba(255, 71, 87, 0.6)')"></div>
+            <div class="left-panel">
+                <div class="header">
+                    <h1>图片计数器</h1>
+                    <div class="upload-section">
+                        <input type="file" id="imageInput" accept="image/*,.tif,.tiff" style="display: none;">
+                        <button class="upload-btn" onclick="document.getElementById('imageInput').click()">
+                            选择图片
+                        </button>
+                        <button class="reset-btn" onclick="resetCounter()">重置计数</button>
+                    </div>
                 </div>
-                <div class="color-labels">
-                    <p>珊瑚红</p>
-                    <p>天空蓝</p>
-                    <p>薄荷绿</p>
-                    <p>橙黄色</p>
-                    <p>薰衣草</p>
-                    <p>玫瑰红</p>
+                
+                <div class="controls-section">
+                    <div class="sidebar">
+                        <h3>背景颜色</h3>
+                        <div class="color-options">
+                            <div class="color-item" onclick="testColorChange('rgba(255, 107, 107, 0.6)')">
+                                <div class="color-option active" style="background: #ff6b6b;"></div>
+                                <span class="color-name">珊瑚红</span>
+                            </div>
+                            <div class="color-item" onclick="testColorChange('rgba(74, 144, 226, 0.6)')">
+                                <div class="color-option" style="background: #4a90e2;"></div>
+                                <span class="color-name">天空蓝</span>
+                            </div>
+                            <div class="color-item" onclick="testColorChange('rgba(46, 213, 115, 0.6)')">
+                                <div class="color-option" style="background: #2ed573;"></div>
+                                <span class="color-name">薄荷绿</span>
+                            </div>
+                            <div class="color-item" onclick="testColorChange('rgba(255, 159, 67, 0.6)')">
+                                <div class="color-option" style="background: #ff9f43;"></div>
+                                <span class="color-name">橙黄色</span>
+                            </div>
+                            <div class="color-item" onclick="testColorChange('rgba(156, 136, 255, 0.6)')">
+                                <div class="color-option" style="background: #9c88ff;"></div>
+                                <span class="color-name">薰衣草</span>
+                            </div>
+                            <div class="color-item" onclick="testColorChange('rgba(255, 71, 87, 0.6)')">
+                                <div class="color-option" style="background: #ff4757;"></div>
+                                <span class="color-name">玫瑰红</span>
+                            </div>
+                        </div>
+                        
+                        <div class="size-control">
+                            <h3>数字大小</h3>
+                            <input type="range" id="sizeSlider" min="1" max="50" value="11" oninput="changeSize(this.value)">
+                            <div class="size-display">当前: <span id="sizeValue">11</span>px</div>
+                        </div>
+                        
+                        <div class="circle-control">
+                            <h3>圆圈大小</h3>
+                            <input type="range" id="circleSlider" min="1" max="50" value="10" oninput="changeCircleSize(this.value)">
+                            <div class="circle-display">当前: <span id="circleValue">10</span>px</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="info-panel">
+                    <p>左键点击图片添加计数</p>
+                    <p>右键点击数字删除</p>
+                    <p>滚轮缩放图片大小</p>
+                    <p>按住Shift/Ctrl键拖动图片</p>
+                    <p class="count-display">总数: <span id="totalCount">0</span></p>
                 </div>
             </div>
             
@@ -44,14 +78,9 @@
                 <img id="uploadedImage" style="display: none;" alt="上传的图片">
             </div>
         </div>
-        
-        <div class="info-panel">
-            <p>左键点击图片添加计数</p>
-            <p>右键点击数字删除</p>
-            <p class="count-display">总数: <span id="totalCount">0</span></p>
-        </div>
     </div>
     
+    <script src="https://unpkg.com/utif@3.1.0/UTIF.js"></script>
     <script src="script.js"></script>
 </body>
 </html>
